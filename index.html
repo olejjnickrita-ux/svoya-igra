@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Своя игра</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section id="introScreen" class="intro show">
+    <div class="introCard">
+      <h1 class="introTitle">Своя игра</h1>
+      <p class="introLead">
+        «Своя игра» — интеллектуальная викторина, где 3 группы отвечают на вопросы разных тем и стоимости
+        (от простых к сложным), зарабатывая баллы. Игроки выбирают темы, нажимают кнопку для ответа,
+        а за неверный ответ баллы вычитаются. Цель — набрать максимум очков за 3 раунда и победить.
+      </p>
+
+      <h2 class="introH2">Основные правила</h2>
+      <ul class="introList">
+        <li><b>Выбор вопроса:</b> команда, правильно ответившая, выбирает следующий вопрос.</li>
+        <li><b>Баллы:</b> верно — +, неверно — −.</li>
+        <li><b>Кот в мешке:</b> передай вопрос сопернику, тема известна, цена скрыта.</li>
+    
+      </ul>
+
+      <button id="startGameBtn" class="btn primary introBtn">Начать игру</button>
+      <div class="introFoot">Материал подготовлен https://vk.com/margo_uchit
+</div>
+    </div>
+  </section>
+
+  <div id="gameScreen" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title">Своя игра</div>
+        <div class="subtitle">
+          Раунд: <b id="roundName">—</b> · Выбирает: <b id="chooserName">—</b>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="prevRoundBtn" class="btn" title="Предыдущий раунд">◀</button>
+        <button id="nextRoundBtn" class="btn" title="Следующий раунд">▶</button>
+        <button id="resetBtn" class="btn danger">Сброс</button>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <section id="players" class="players"></section>
+
+      <section class="board">
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <div class="hintbar">
+        <div class="hint">
+          <span class="kbd">Клик</span> открыть
+          <span class="kbd">ESC</span> закрыть
+        </div>
+        <div class="hint" id="statusLine">Готово.</div>
+      </div>
+    </main>
+  </div>
+
+  git remote add origin git@github.com:olejjnickrita-ux/svoya-igra.git  <div id="modalOverlay" class="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalTop">
+        <div class="modalTitle">
+          <div class="line1" id="qMeta1">Раунд · Тема</div>
+          <div class="line2" id="qMeta2">Цена</div>
+        </div>
+        <button id="modalCloseBtn" class="modalClose" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="modalBody">
+        <div id="questionText" class="questionText">Текст вопроса</div>
+        <div id="mediaWrap" class="mediaWrap" style="display:none;"></div>
+
+        <div id="auctionBlock" class="auctionGrid" style="display:none;">
+          <div class="auctionNote" id="auctionNote"></div>
+          <div class="auctionPanel">
+            <select id="auctionTeam" class="select"></select>
+            <input id="auctionBid" class="input" type="number" min="0" step="10" placeholder="Ставка" />
+            <button id="auctionConfirmBtn" class="btn primary">Зафиксировать ставку</button>
+          </div>
+        </div>
+
+        <div id="answerBox" class="answerBox">
+          <div class="label">Ответ</div>
+          <div id="answerText" class="answer">—</div>
+        </div>
+      </div>
+
+      <div class="modalBottom">
+        <div class="left">
+        </div>
+        <div class="right">
+          <select id="whoAnswersSelect" class="select"></select>
+          <button id="correctBtn" class="btn primary">✔ Верно</button>
+          <button id="wrongBtn" class="btn danger">✖ Неверно</button>
+          <button id="closeNoScoreBtn" class="btn">Закрыть без баллов</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="catOverlay" class="specialOverlay">
+    <div class="specialCard">
+      <div class="cap">Кот в мешке!</div>
+      <div class="content">
+        <img id="catImage" alt="Кот в мешке" />
+        <div class="text">Выберите команду, которой передаёте вопрос</div>
+      </div>
+      <div class="actions">
+        <select id="catTargetSelect" class="select"></select>
+        <button id="catGiveBtn" class="btn primary">Передать</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
